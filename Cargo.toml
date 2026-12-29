@@ -1,0 +1,35 @@
+[package]
+name = "goodbase-cli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Customer command-line starter for products built on Goodbase"
+publish = false
+
+# The command your customers type. Rename it here.
+[[bin]]
+name = "starter"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "6"
+getrandom = "0.3"
+goodbase-client = "0.1.0-alpha.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+url = "2"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+
+# Keeps this crate out of any workspace above it when nested in a product repo.
+[workspace]
